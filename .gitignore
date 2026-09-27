@@ -1,0 +1,3 @@
+
+# Icon themes live in the XDG icons dir now; .icons is a symlink to it
+.icons
