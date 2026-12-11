@@ -279,6 +279,16 @@ if test -f "$scheme_map"
     end
 end
 
+# MATUGEN_SCHEME (used by try-schemes.fish) overrides the map for one run.
+if set -q MATUGEN_SCHEME; and test -n "$MATUGEN_SCHEME"
+    switch $MATUGEN_SCHEME
+        case scheme-content scheme-expressive scheme-fidelity scheme-fruit-salad scheme-monochrome scheme-neutral scheme-rainbow scheme-tonal-spot scheme-vibrant scheme-smart
+            set scheme $MATUGEN_SCHEME
+        case '*'
+            echo -e "$IC_ACC$IC_WARN$IC_RESET Ignoring unknown scheme '$MATUGEN_SCHEME' in \$MATUGEN_SCHEME — using $scheme"
+    end
+end
+
 matugen image "$wallpaper" --type $scheme --mode $mode
 set -l matugen_status $status
 if test $matugen_status -ne 0

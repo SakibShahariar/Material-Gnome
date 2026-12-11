@@ -184,6 +184,7 @@ bash ~/Scripts/gnome-layout-switcher.sh
 | Script | Purpose |
 |---|---|
 | `matugen.fish` | Main entry point — wallpaper-based theme generation |
+| `try-schemes.fish` | Tries every matugen scheme on a wallpaper one by one and saves the kept scheme to `wallpaper_schemes.json` |
 | `theme-switcher.py` | Main entry point — applies a premade theme |
 | `gnome-layout-switcher.sh` | Switches the GNOME Shell top bar layout |
 | `apply-theme.fish` | Called internally by `theme-switcher.py` to apply the selected theme |
@@ -208,7 +209,7 @@ bash ~/Scripts/gnome-layout-switcher.sh
 ## ⚙️ Configuration
 
 - **Wallpaper directory:** set at the top of `Scripts/matugen.fish` (`$wallpaper_dir`)
-- **Matugen scheme:** unmapped wallpapers use `scheme-smart`. To override per wallpaper, add an entry to `~/.config/matugen/wallpaper_schemes.json` mapping the wallpaper path relative to `$wallpaper_dir` to a scheme (e.g. `scheme-content`, `scheme-vibrant`, `scheme-expressive`); unknown scheme names are ignored with a warning
+- **Matugen scheme:** unmapped wallpapers use `scheme-smart`. To override per wallpaper, add an entry to `~/.config/matugen/wallpaper_schemes.json` mapping the wallpaper path relative to `$wallpaper_dir` to a scheme (e.g. `scheme-content`, `scheme-vibrant`, `scheme-expressive`); unknown scheme names are ignored with a warning. The `MATUGEN_SCHEME` environment variable overrides the map for a single run (used by `try-schemes.fish` to preview schemes)
 - **Premade themes:** browse `matugen/themes/` for a large set of ready-made palettes you can apply without generating from a wallpaper
 
 ---
