@@ -2,6 +2,10 @@
 
 caching = true
 
+# App reloads (btop/cava/clock-rs/fish/GTK/kitty/mpv/opencode) are handled by
+# post-hook-scripts/reload-apps.sh, which matugen.fish runs after generation;
+# the per-template post_hook lines below are kept commented for reference.
+
 # choices:
 # [darkness, lightness, saturation, less-saturation, value, closest-to-fallback]
 # prefer = ""
@@ -9,17 +13,17 @@ caching = true
 [templates.btop]
 input_path = '~/.config/matugen/templates/btop.theme'
 output_path = '~/.config/btop/themes/matugen.theme'
-post_hook = "pkill -USR2 btop || true"
+# post_hook = "pkill -USR2 btop || true"
 
 [templates.cava]
 input_path = '~/.config/matugen/templates/cava-colors.ini'
 output_path = '~/.config/cava/themes/cava'
-post_hook = "pkill -USR1 cava"
+# post_hook = "pkill -USR1 cava"
 
 [templates.clock-rs]
 input_path = "~/.config/matugen/templates/clock-rs-conf.toml"
 output_path = "~/.config/clock-rs/conf.toml"
-post_hook = "pkill -USR1 clock-rs"
+# post_hook = "pkill -USR1 clock-rs"
 
 [templates.colors]
 input_path = '~/.config/matugen/templates/mpv-config.conf'
@@ -28,7 +32,7 @@ output_path = '~/.config/mpv/mpv.conf'
 [templates.fish]
 input_path = '~/.config/matugen/templates/fish.tpl'
 output_path = '~/.config/fish/matugen_colors.fish'
-post_hook = "fish -c 'set -U MATUGEN_RELOAD_TRIGGER (date +%s)'"
+# post_hook = "fish -c 'set -U MATUGEN_RELOAD_TRIGGER (date +%s)'"
 
 [templates.fix]
 input_path = "~/.config/matugen/templates/fix.css"
@@ -41,7 +45,7 @@ output_path = "~/.config/fresh/themes/matugen.json"
 [templates.gnome-shell]
 input_path = '~/.config/matugen/templates/gnome-shell.css'
 output_path = '~/.themes/Material-Gnome/gnome-shell/gnome-shell-stub.css'
-# post_hook = "~/.config/matugen/post-hook-scripts/merge-layout.sh"
+# post_hook = "~/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
 
 [templates.gnome-shell-active]
 input_path = "~/.config/matugen/templates/gnome-active-layout.css"
@@ -102,7 +106,7 @@ output_path = '~/.themes/Material-Gnome/gtk-3.0/colors.css'
 [templates.gtk3_theme]
 input_path = '~/.config/matugen/templates/gtk3-colors.css'
 output_path = '~/.config/gtk-3.0/colors.css'
-post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme "Material-Gnome"'
+# post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme "Material-Gnome"'
 
 [templates.gtk4]
 input_path = '~/.config/matugen/templates/gtk4-colors.css'
@@ -111,7 +115,7 @@ output_path = '~/.themes/Material-Gnome/gtk-4.0/colors.css'
 [templates.gtk4_theme]
 input_path = '~/.config/matugen/templates/gtk4-colors.css'
 output_path = '~/.config/gtk-4.0/colors.css'
-post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
+# post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
 
 [templates.kew]
 input_path = '~/.config/matugen/templates/kew.theme'
@@ -120,7 +124,7 @@ output_path = '~/.config/kew/themes/matugen.theme'
 [templates.kitty]
 input_path = "~/.config/matugen/templates/kitty.conf"
 output_path = "~/.config/kitty/themes/Matugen.conf"
-post_hook = "kitty +kitten themes --reload-in=all Matugen"
+# post_hook = "kitty +kitten themes --reload-in=all Matugen"
 
 [templates.kvantum_kvconfig]
 input_path = './templates/kvantum-colors.kvconfig'
@@ -134,7 +138,11 @@ output_path = '~/.config/Kvantum/matugen/matugen.svg'
 input_path = '~/.config/matugen/templates/clock-color.css'
 output_path = '~/.config/colors/clock-color.css'
 
-# [templates.matugen]
+[templates.matugen]
+input_path = '~/.config/matugen/templates/matugen-colors.css'
+output_path = '~/.config/matugen/matugen-colors.css'
+
+# [templates.matugen-toml]
 # input_path = '~/.config/matugen/templates/matugen-colors.toml'
 # output_path = '~/.config/matugen/matugen-colors.toml'
 
@@ -149,6 +157,10 @@ output_path = '~/.config/mpv/script-opts/uosc.conf'
 [templates.mpv-config]
 input_path = '~/.config/matugen/templates/colors.json'
 output_path = '~/.config/colors.json'
+
+[templates.opencode]
+input_path = '~/.config/matugen/templates/opencode-theme.json'
+output_path = '~/.config/opencode/themes/matugen.json'
 
 [templates.o-tiling]
 input_path = "~/.config/matugen/templates/pop-shell.css"

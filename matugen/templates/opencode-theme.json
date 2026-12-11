@@ -1,0 +1,419 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "base": {
+    "categorical": [
+      "red",
+      "purple",
+      "yellow",
+      "green",
+      "orange"
+    ],
+    "text": {
+      "base": "$hue.neutral.200",
+      "muted": "$hue.neutral.400",
+      "action": {
+        "primary": {
+          "base": "$text.base",
+          "$disabled": "$hue.neutral.400",
+          "$focused": "$hue.neutral.800",
+          "$selected": "$hue.interactive.200"
+        },
+        "secondary": {
+          "base": "$text.muted",
+          "$hovered": "$text.base"
+        },
+        "destructive": {
+          "base": "$hue.neutral.800",
+          "$disabled": "$hue.neutral.400"
+        }
+      },
+      "formfield": {
+        "base": "$hue.neutral.200",
+        "$hovered": "$hue.interactive.200",
+        "$focused": "$hue.interactive.200",
+        "$pressed": "$hue.interactive.200",
+        "$disabled": "$hue.neutral.400",
+        "$selected": "$hue.interactive.200"
+      },
+      "feedback": {
+        "error": {
+          "base": "$hue.red.200"
+        },
+        "warning": {
+          "base": "$hue.yellow.200"
+        },
+        "success": {
+          "base": "$hue.purple.200"
+        },
+        "info": {
+          "base": "$hue.purple.200"
+        }
+      }
+    },
+    "background": {
+      "base": "$hue.neutral.800",
+      "raised": {
+        "base": "$hue.neutral.700",
+        "high": "$hue.neutral.600",
+        "max": "$hue.neutral.500"
+      },
+      "action": {
+        "primary": {
+          "base": "transparent",
+          "$hovered": "$hue.neutral.700",
+          "$focused": "$hue.interactive.200",
+          "$selected": "transparent"
+        },
+        "secondary": {
+          "base": "transparent"
+        },
+        "destructive": {
+          "base": "$hue.red.200"
+        }
+      },
+      "formfield": {
+        "base": "$background.base"
+      },
+      "feedback": {
+        "error": {
+          "base": "$background.base"
+        },
+        "warning": {
+          "base": "$background.base"
+        },
+        "success": {
+          "base": "$background.base"
+        },
+        "info": {
+          "base": "$background.base"
+        }
+      }
+    },
+    "border": {
+      "base": "{{ colors.outline_variant.default.hex }}"
+    },
+    "scrollbar": {
+      "base": "{{ colors.outline.default.hex }}"
+    },
+    "diff": {
+      "text": {
+        "added": "$hue.green.200",
+        "removed": "$hue.red.200",
+        "context": "$hue.neutral.400",
+        "hunkHeader": "$hue.neutral.400"
+      },
+      "background": {
+        "added": "$hue.green.800",
+        "removed": "$hue.red.800",
+        "context": "$hue.neutral.700"
+      },
+      "highlight": {
+        "added": "$hue.green.300",
+        "removed": "$hue.red.300"
+      },
+      "lineNumber": {
+        "text": "$hue.neutral.400",
+        "background": {
+          "added": "$hue.green.900",
+          "removed": "$hue.red.900"
+        }
+      }
+    },
+    "syntax": {
+      "comment": "$hue.neutral.400",
+      "keyword": "$hue.accent.200",
+      "function": "$hue.interactive.200",
+      "variable": "$hue.red.300",
+      "string": "$hue.green.200",
+      "number": "$hue.yellow.200",
+      "type": "$hue.purple.300",
+      "operator": "$hue.cyan.200",
+      "punctuation": "$hue.neutral.200"
+    },
+    "markdown": {
+      "text": "$hue.neutral.200",
+      "heading": "$hue.accent.200",
+      "link": "$hue.interactive.200",
+      "linkText": "$hue.purple.200",
+      "code": "$hue.red.100",
+      "blockQuote": "$hue.purple.300",
+      "emphasis": "$hue.red.300",
+      "strong": "$hue.accent.200",
+      "horizontalRule": "$hue.neutral.400",
+      "listItem": "$hue.interactive.200",
+      "listEnumeration": "$hue.purple.300",
+      "image": "$hue.interactive.200",
+      "imageText": "$hue.cyan.200",
+      "codeBlock": "$hue.neutral.200"
+    },
+    "@dialog": {
+      "background": {
+        "base": "$background.raised.base",
+        "action": {
+          "primary": {
+            "$hovered": "$background.raised.high"
+          }
+        }
+      }
+    }
+  },
+  "light": {
+    "hue": {
+      "red": {
+        "100": "{{ colors.error.light.hex | lighten: -22.0 }}",
+        "200": "{{ colors.error.light.hex | lighten: -20.0 }}",
+        "300": "{{ colors.error.light.hex | lighten: -10.0 }}",
+        "400": "{{ colors.primary.light.hex }}",
+        "500": "{{ colors.error.light.hex | lighten: 18.0 }}",
+        "600": "{{ colors.error.light.hex | lighten: 30.0 }}",
+        "700": "{{ colors.error.light.hex | lighten: 41.0 }}",
+        "800": "{{ colors.error.light.hex | lighten: 47.0 }}",
+        "900": "{{ colors.error.light.hex | lighten: 51.0 }}"
+      },
+      "orange": {
+        "100": "{{ colors.primary.light.hex | lighten: -22.0 }}",
+        "200": "{{ colors.primary.light.hex | lighten: -20.0 }}",
+        "300": "{{ colors.primary.light.hex | lighten: -10.0 }}",
+        "400": "{{ colors.primary.light.hex | lighten: 3.0 }}",
+        "500": "{{ colors.primary.light.hex | lighten: 18.0 }}",
+        "600": "{{ colors.primary.light.hex | lighten: 30.0 }}",
+        "700": "{{ colors.primary.light.hex | lighten: 41.0 }}",
+        "800": "{{ colors.primary.light.hex | lighten: 47.0 }}",
+        "900": "{{ colors.primary.light.hex | lighten: 51.0 }}"
+      },
+      "yellow": {
+        "100": "{{ colors.tertiary.light.hex | lighten: -22.0 }}",
+        "200": "{{ colors.primary.light.hex }}",
+        "300": "{{ colors.tertiary.light.hex | lighten: -10.0 }}",
+        "400": "{{ colors.tertiary.light.hex | lighten: 3.0 }}",
+        "500": "{{ colors.tertiary.light.hex | lighten: 18.0 }}",
+        "600": "{{ colors.tertiary.light.hex | lighten: 30.0 }}",
+        "700": "{{ colors.tertiary.light.hex | lighten: 41.0 }}",
+        "800": "{{ colors.tertiary.light.hex | lighten: 47.0 }}",
+        "900": "{{ colors.tertiary.light.hex | lighten: 51.0 }}"
+      },
+      "green": {
+        "100": "{{ colors.primary.light.hex | lighten: -22.0 | set_hue: 105.0 | set_saturation: 45.0 }}",
+        "200": "{{ colors.primary.light.hex | lighten: -20.0 | set_hue: 105.0 | set_saturation: 45.0 }}",
+        "300": "{{ colors.primary.light.hex | lighten: -10.0 | set_hue: 105.0 | set_saturation: 42.8 }}",
+        "400": "{{ colors.primary.light.hex | lighten: 3.0 | set_hue: 105.0 | set_saturation: 38.2 }}",
+        "500": "{{ colors.primary.light.hex | lighten: 18.0 | set_hue: 105.0 | set_saturation: 31.5 }}",
+        "600": "{{ colors.primary.light.hex | lighten: 30.0 | set_hue: 105.0 | set_saturation: 24.8 }}",
+        "700": "{{ colors.primary.light.hex | lighten: 41.0 | set_hue: 105.0 | set_saturation: 18.0 }}",
+        "800": "{{ colors.primary.light.hex | lighten: 47.0 | set_hue: 105.0 | set_saturation: 12.6 }}",
+        "900": "{{ colors.primary.light.hex | lighten: 51.0 | set_hue: 105.0 | set_saturation: 8.1 }}"
+      },
+      "cyan": {
+        "100": "{{ colors.primary.light.hex | lighten: -22.0 | set_hue: 185.0 | set_saturation: 50.0 }}",
+        "200": "{{ colors.primary.light.hex | lighten: -20.0 | set_hue: 185.0 | set_saturation: 50.0 }}",
+        "300": "{{ colors.primary.light.hex | lighten: -10.0 | set_hue: 185.0 | set_saturation: 47.5 }}",
+        "400": "{{ colors.primary.light.hex | lighten: 3.0 | set_hue: 185.0 | set_saturation: 42.5 }}",
+        "500": "{{ colors.primary.light.hex | lighten: 18.0 | set_hue: 185.0 | set_saturation: 35.0 }}",
+        "600": "{{ colors.primary.light.hex | lighten: 30.0 | set_hue: 185.0 | set_saturation: 27.5 }}",
+        "700": "{{ colors.primary.light.hex | lighten: 41.0 | set_hue: 185.0 | set_saturation: 20.0 }}",
+        "800": "{{ colors.primary.light.hex | lighten: 47.0 | set_hue: 185.0 | set_saturation: 14.0 }}",
+        "900": "{{ colors.primary.light.hex | lighten: 51.0 | set_hue: 185.0 | set_saturation: 9.0 }}"
+      },
+      "blue": {
+        "100": "{{ colors.primary.light.hex | lighten: -22.0 | set_hue: 218.0 | set_saturation: 55.0 }}",
+        "200": "{{ colors.primary.light.hex | lighten: -20.0 | set_hue: 218.0 | set_saturation: 55.0 }}",
+        "300": "{{ colors.primary.light.hex | lighten: -10.0 | set_hue: 218.0 | set_saturation: 52.2 }}",
+        "400": "{{ colors.primary.light.hex | lighten: 3.0 | set_hue: 218.0 | set_saturation: 46.8 }}",
+        "500": "{{ colors.primary.light.hex | lighten: 18.0 | set_hue: 218.0 | set_saturation: 38.5 }}",
+        "600": "{{ colors.primary.light.hex | lighten: 30.0 | set_hue: 218.0 | set_saturation: 30.3 }}",
+        "700": "{{ colors.primary.light.hex | lighten: 41.0 | set_hue: 218.0 | set_saturation: 22.0 }}",
+        "800": "{{ colors.primary.light.hex | lighten: 47.0 | set_hue: 218.0 | set_saturation: 15.4 }}",
+        "900": "{{ colors.primary.light.hex | lighten: 51.0 | set_hue: 218.0 | set_saturation: 9.9 }}"
+      },
+      "purple": {
+        "100": "{{ colors.primary.light.hex | lighten: -22.0 | set_hue: 282.0 | set_saturation: 48.0 }}",
+        "200": "{{ colors.primary.light.hex }}",
+        "300": "{{ colors.primary.light.hex | lighten: -10.0 | set_hue: 282.0 | set_saturation: 45.6 }}",
+        "400": "{{ colors.primary.light.hex | lighten: 3.0 | set_hue: 282.0 | set_saturation: 40.8 }}",
+        "500": "{{ colors.primary.light.hex | lighten: 18.0 | set_hue: 282.0 | set_saturation: 33.6 }}",
+        "600": "{{ colors.primary.light.hex | lighten: 30.0 | set_hue: 282.0 | set_saturation: 26.4 }}",
+        "700": "{{ colors.primary.light.hex | lighten: 41.0 | set_hue: 282.0 | set_saturation: 19.2 }}",
+        "800": "{{ colors.primary.light.hex | lighten: 47.0 | set_hue: 282.0 | set_saturation: 13.4 }}",
+        "900": "{{ colors.primary.light.hex | lighten: 51.0 | set_hue: 282.0 | set_saturation: 8.6 }}"
+      },
+      "gray": {
+        "100": "{{ colors.on_surface.light.hex }}",
+        "200": "{{ colors.on_surface.light.hex }}",
+        "300": "{{ colors.on_surface.light.hex }}",
+        "400": "{{ colors.on_surface_variant.light.hex }}",
+        "500": "{{ colors.surface_variant.light.hex }}",
+        "600": "{{ colors.surface_container_highest.light.hex }}",
+        "700": "{{ colors.surface_container_high.light.hex }}",
+        "800": "{{ colors.surface.light.hex }}",
+        "900": "{{ colors.surface_container_lowest.light.hex }}"
+      },
+      "accent": "$hue.orange",
+      "interactive": "$hue.purple",
+      "neutral": "$hue.gray"
+    },
+    "categorical": [
+      "red",
+      "purple",
+      "yellow",
+      "orange",
+      "green"
+    ],
+    "text": {
+      "action": {
+        "primary": {
+          "$focused": "$hue.neutral.900"
+        },
+        "destructive": {
+          "base": "$hue.neutral.900"
+        }
+      },
+      "feedback": {
+        "warning": {
+          "base": "$hue.accent.200"
+        }
+      }
+    },
+    "border": {
+      "base": "{{ colors.outline_variant.light.hex }}"
+    },
+    "scrollbar": {
+      "base": "{{ colors.outline.light.hex }}"
+    },
+    "diff": {
+      "text": {
+        "added": "$hue.green.200",
+        "removed": "$hue.red.200",
+        "context": "$hue.neutral.400",
+        "hunkHeader": "$hue.neutral.400"
+      },
+      "background": {
+        "added": "$hue.green.800",
+        "removed": "$hue.red.800"
+      },
+      "highlight": {
+        "added": "$hue.green.300",
+        "removed": "$hue.red.300"
+      },
+      "lineNumber": {
+        "text": "$hue.neutral.300",
+        "background": {
+          "added": "$hue.green.700",
+          "removed": "$hue.red.700"
+        }
+      }
+    }
+  },
+  "dark": {
+    "hue": {
+      "red": {
+        "100": "{{ colors.error.default.hex | lighten: -3.0 }}",
+        "200": "{{ colors.error.default.hex | lighten: -14.0 }}",
+        "300": "{{ colors.error.default.hex | lighten: -24.0 }}",
+        "400": "{{ colors.primary.default.hex }}",
+        "500": "{{ colors.error.default.hex | lighten: -43.0 }}",
+        "600": "{{ colors.error.default.hex | lighten: -52.0 }}",
+        "700": "{{ colors.error.default.hex | lighten: -60.0 }}",
+        "800": "{{ colors.error.default.hex | lighten: -68.0 }}",
+        "900": "{{ colors.error.default.hex | lighten: -75.0 }}"
+      },
+      "orange": {
+        "100": "{{ colors.primary.default.hex | lighten: 3.0 }}",
+        "200": "{{ colors.primary.default.hex | lighten: -8.0 }}",
+        "300": "{{ colors.primary.default.hex | lighten: -18.0 }}",
+        "400": "{{ colors.primary.default.hex | lighten: -28.0 }}",
+        "500": "{{ colors.primary.default.hex | lighten: -37.0 }}",
+        "600": "{{ colors.primary.default.hex | lighten: -46.0 }}",
+        "700": "{{ colors.primary.default.hex | lighten: -54.0 }}",
+        "800": "{{ colors.primary.default.hex | lighten: -62.0 }}",
+        "900": "{{ colors.primary.default.hex | lighten: -69.0 }}"
+      },
+      "yellow": {
+        "100": "{{ colors.tertiary.default.hex | lighten: 6.0 }}",
+        "200": "{{ colors.primary.default.hex }}",
+        "300": "{{ colors.tertiary.default.hex | lighten: -15.0 }}",
+        "400": "{{ colors.tertiary.default.hex | lighten: -25.0 }}",
+        "500": "{{ colors.tertiary.default.hex | lighten: -34.0 }}",
+        "600": "{{ colors.tertiary.default.hex | lighten: -43.0 }}",
+        "700": "{{ colors.tertiary.default.hex | lighten: -51.0 }}",
+        "800": "{{ colors.tertiary.default.hex | lighten: -59.0 }}",
+        "900": "{{ colors.tertiary.default.hex | lighten: -66.0 }}"
+      },
+      "green": {
+        "100": "{{ colors.primary.default.hex | lighten: 3.0 | set_hue: 105.0 | set_saturation: 31.5 }}",
+        "200": "{{ colors.primary.default.hex | lighten: -8.0 | set_hue: 105.0 | set_saturation: 40.5 }}",
+        "300": "{{ colors.primary.default.hex | lighten: -18.0 | set_hue: 105.0 | set_saturation: 45.0 }}",
+        "400": "{{ colors.primary.default.hex | lighten: -28.0 | set_hue: 105.0 | set_saturation: 45.0 }}",
+        "500": "{{ colors.primary.default.hex | lighten: -37.0 | set_hue: 105.0 | set_saturation: 42.8 }}",
+        "600": "{{ colors.primary.default.hex | lighten: -46.0 | set_hue: 105.0 | set_saturation: 40.5 }}",
+        "700": "{{ colors.primary.default.hex | lighten: -54.0 | set_hue: 105.0 | set_saturation: 38.2 }}",
+        "800": "{{ colors.primary.default.hex | lighten: -62.0 | set_hue: 105.0 | set_saturation: 36.0 }}",
+        "900": "{{ colors.primary.default.hex | lighten: -69.0 | set_hue: 105.0 | set_saturation: 33.8 }}"
+      },
+      "cyan": {
+        "100": "{{ colors.primary.default.hex | lighten: 3.0 | set_hue: 185.0 | set_saturation: 35.0 }}",
+        "200": "{{ colors.primary.default.hex | lighten: -8.0 | set_hue: 185.0 | set_saturation: 45.0 }}",
+        "300": "{{ colors.primary.default.hex | lighten: -18.0 | set_hue: 185.0 | set_saturation: 50.0 }}",
+        "400": "{{ colors.primary.default.hex | lighten: -28.0 | set_hue: 185.0 | set_saturation: 50.0 }}",
+        "500": "{{ colors.primary.default.hex | lighten: -37.0 | set_hue: 185.0 | set_saturation: 47.5 }}",
+        "600": "{{ colors.primary.default.hex | lighten: -46.0 | set_hue: 185.0 | set_saturation: 45.0 }}",
+        "700": "{{ colors.primary.default.hex | lighten: -54.0 | set_hue: 185.0 | set_saturation: 42.5 }}",
+        "800": "{{ colors.primary.default.hex | lighten: -62.0 | set_hue: 185.0 | set_saturation: 40.0 }}",
+        "900": "{{ colors.primary.default.hex | lighten: -69.0 | set_hue: 185.0 | set_saturation: 37.5 }}"
+      },
+      "blue": {
+        "100": "{{ colors.primary.default.hex | lighten: 3.0 | set_hue: 218.0 | set_saturation: 38.5 }}",
+        "200": "{{ colors.primary.default.hex | lighten: -8.0 | set_hue: 218.0 | set_saturation: 49.5 }}",
+        "300": "{{ colors.primary.default.hex | lighten: -18.0 | set_hue: 218.0 | set_saturation: 55.0 }}",
+        "400": "{{ colors.primary.default.hex | lighten: -28.0 | set_hue: 218.0 | set_saturation: 55.0 }}",
+        "500": "{{ colors.primary.default.hex | lighten: -37.0 | set_hue: 218.0 | set_saturation: 52.2 }}",
+        "600": "{{ colors.primary.default.hex | lighten: -46.0 | set_hue: 218.0 | set_saturation: 49.5 }}",
+        "700": "{{ colors.primary.default.hex | lighten: -54.0 | set_hue: 218.0 | set_saturation: 46.8 }}",
+        "800": "{{ colors.primary.default.hex | lighten: -62.0 | set_hue: 218.0 | set_saturation: 44.0 }}",
+        "900": "{{ colors.primary.default.hex | lighten: -69.0 | set_hue: 218.0 | set_saturation: 41.2 }}"
+      },
+      "purple": {
+        "100": "{{ colors.primary.default.hex | lighten: 3.0 | set_hue: 282.0 | set_saturation: 33.6 }}",
+        "200": "{{ colors.primary.default.hex }}",
+        "300": "{{ colors.primary.default.hex | lighten: -10.0 | set_hue: 282.0 | set_saturation: 48.0 }}",
+        "400": "{{ colors.primary.default.hex | lighten: -28.0 | set_hue: 282.0 | set_saturation: 48.0 }}",
+        "500": "{{ colors.primary.default.hex | lighten: -37.0 | set_hue: 282.0 | set_saturation: 45.6 }}",
+        "600": "{{ colors.primary.default.hex | lighten: -46.0 | set_hue: 282.0 | set_saturation: 43.2 }}",
+        "700": "{{ colors.primary.default.hex | lighten: -54.0 | set_hue: 282.0 | set_saturation: 40.8 }}",
+        "800": "{{ colors.primary.default.hex | lighten: -62.0 | set_hue: 282.0 | set_saturation: 38.4 }}",
+        "900": "{{ colors.primary.default.hex | lighten: -69.0 | set_hue: 282.0 | set_saturation: 36.0 }}"
+      },
+      "gray": {
+        "100": "{{ colors.on_surface.default.hex | lighten: 5.0 }}",
+        "200": "{{ colors.on_surface.default.hex }}",
+        "300": "{{ colors.on_surface_variant.default.hex }}",
+        "400": "{{ colors.outline.default.hex }}",
+        "500": "{{ colors.surface_container_high.default.hex }}",
+        "600": "{{ colors.surface_container.default.hex }}",
+        "700": "{{ colors.surface_container_low.default.hex }}",
+        "800": "{{ colors.surface.default.hex }}",
+        "900": "{{ colors.surface_container_lowest.default.hex }}"
+      },
+      "accent": "$hue.orange",
+      "interactive": "$hue.purple",
+      "neutral": "$hue.gray"
+    },
+    "diff": {
+      "background": {
+        "added": "{{ colors.primary.default.hex | lighten: -62.0 | set_hue: 105.0 | set_saturation: 36.0 }}",
+        "removed": "{{ colors.error.default.hex | lighten: -68.0 }}"
+      },
+      "lineNumber": {
+        "background": {
+          "added": "{{ colors.primary.default.hex | lighten: -69.0 | set_hue: 105.0 | set_saturation: 33.8 }}",
+          "removed": "{{ colors.error.default.hex | lighten: -75.0 }}"
+        }
+      }
+    },
+    "border": {
+      "base": "{{ colors.outline_variant.default.hex }}"
+    },
+    "scrollbar": {
+      "base": "{{ colors.outline.default.hex }}"
+    }
+  }
+}

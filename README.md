@@ -39,12 +39,12 @@ https://github.com/user-attachments/assets/6cff0cf5-478b-481b-842e-4e49608963d0
 
 Run one script, pick a wallpaper, and the whole system re-themes itself:
 
-- Sets the wallpaper (dark mode only)
+- Sets the wallpaper for the current light/dark mode
 - Generates a Material color palette from the wallpaper via [`matugen`](https://github.com/InioX/matugen)
 - Applies the palette to GTK3/GTK4/GNOME Shell (via Material-Gnome)
 - Recolors folder icons to match
-- Pushes the palette into GNOME Shell extensions (O-Tiling, Space Bar, Search Light, etc.)
-- Syncs the palette into Dark Reader (browser extension) and Zen Browser
+- Pushes the palette into GNOME Shell extensions (O-Tiling hint color, lockscreen clock, eye pointer trail)
+- Syncs the palette into Zen Browser
 - Themes terminal/CLI tools, media players, and Qt apps to match
 
 ---
@@ -85,9 +85,10 @@ Material-Gnome/
 - [`matugen`](https://github.com/InioX/matugen) — palette generation
 - [`gum`](https://github.com/charmbracelet/gum) — terminal UI prompts used by the script
 - `jq` — JSON parsing
-- `sqlite3` — used to sync colors into Dark Reader's local storage
-- `python3` — wallpaper picker and color normalization scripts
+- `sqlite3` — used by `apply-theme.fish` to sync colors into Dark Reader's local storage
+- `python3` — wallpaper picker (needs GTK4/Adw + Pillow) and color normalization scripts
 - `fish` shell — scripts are written in fish
+- `ripgrep` (`rg`) — used by `grad_icon.sh` to recolor Material-Grad icons (optional)
 
 ### GNOME Shell Extensions
 - [**O-Tiling**](https://github.com/oliwebd/o-tiling)
@@ -96,10 +97,11 @@ Material-Gnome/
 - [**Search Light**](https://extensions.gnome.org/extension/5489/search-light/)
 - [**Logo Menu**](https://extensions.gnome.org/extension/4451/logo-menu/)
 
-> The script also includes support for Pop Shell, Dynamic Music Pill, and Clock on Lockscreen — these are optional and not part of the current core rice, but the hooks are there if you use them.
+> The script also writes accent colors to O-Tiling, Clock on Lockscreen, and Eye Extended when those extensions are present — they are optional and not part of the current core rice.
 
 ### Theme dependency
 - [Material-Gnome theme](https://github.com/SakibShahariar/material-gnome-theme) — required, provides the base GTK3/GTK4/Shell stylesheets this pipeline themes.
+- Optional, for the icon recolor steps in `matugen.fish`: the **Material-Solo** icon theme (folder recolor), **Material-Grad** plus the materialicious project (duotone app/folder recolor, expects it at `~/Projects/materialicious` or `$MATERICIOUS_PROJECT`), and a **Bibata** cursor theme (cursor recolor). Without them those steps are skipped silently.
 
 ---
 
@@ -154,7 +156,7 @@ You'll be prompted to:
 2. **Random Wallpaper** — let it choose one for you
 
 From there, it automatically:
-- Sets the wallpaper (dark mode background)
+- Sets the wallpaper (light and dark backgrounds)
 - Generates the palette with Matugen
 - Applies folder icon colors
 - Pushes the new colors into GNOME Shell, your required extensions, terminal apps, Qt apps, and the browser
@@ -188,6 +190,8 @@ bash ~/Scripts/gnome-layout-switcher.sh
 | `theme-wallpicker.py` | Picker UI for choosing a premade theme |
 | `wallpicker.py` | Picker UI for choosing a wallpaper |
 | `folder_icon.sh` | Recolors folder icons from the palette using color-distance matching |
+| `grad_icon.sh` | Recolors Material-Grad duotone icons from the palette |
+| `cursor_matugen.sh` | Recolors Bibata cursors from the palette (uses `color_match.py` + `themes.json`) |
 | `gtk-themes-reload.sh` | Forces a GTK theme reload without logging out (flips the color scheme) |
 | `choose-accent.sh` | Sets a custom accent color (`#rrggbb`) across configs — no dependencies |
 | `color_picker.py` | Libadwaita "dual color picker" — visually pick colors from a palette |
@@ -204,7 +208,7 @@ bash ~/Scripts/gnome-layout-switcher.sh
 ## ⚙️ Configuration
 
 - **Wallpaper directory:** set at the top of `Scripts/matugen.fish` (`$wallpaper_dir`)
-- **Matugen scheme:** also configurable in `matugen.fish` (`generate_theme` function) — defaults to `scheme-fidelity`, with other schemes available commented out (`scheme-content`, `scheme-expressive`, `scheme-monochrome`, etc.)
+- **Matugen scheme:** the `--type` argument to `matugen image` in `Scripts/matugen.fish` — defaults to `scheme-smart`; change it to e.g. `scheme-content`, `scheme-vibrant`, or `scheme-expressive` as you like
 - **Premade themes:** browse `matugen/themes/` for a large set of ready-made palettes you can apply without generating from a wallpaper
 
 ---

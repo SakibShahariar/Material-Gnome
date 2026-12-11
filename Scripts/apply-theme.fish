@@ -224,4 +224,5 @@ apply_gnome_settings
 sync_darkreader
 sync_zen_boost
 
-bash "/home/sakib/.config/matugen/post-hook-scripts/merge-layout.sh"
+bash "$HOME/.config/matugen/post-hook-scripts/reload-apps.sh"
+bash "$HOME/.config/matugen/post-hook-scripts/merge-layout.sh"
