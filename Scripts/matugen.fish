@@ -8,7 +8,6 @@ set wallpaper_dir "/mnt/Storage/Wallpapers"
 # Nerd Font icons (built with printf -- fish echo -e has no \u escapes)
 set -g IC_IMAGE (printf '\uf03e')   # image
 set -g IC_WARN  (printf '\uf071')   # warning triangle
-set -g IC_BOLT  (printf '\uf0e7')   # bolt
 set -g IC_FLAG  (printf '\uf11d')   # flag-checkered
 
 # Truecolor (24-bit) ANSI prefix + reset for icon glyphs, pulled from the
@@ -254,28 +253,15 @@ if test $wallpaper_status -ne 0
     exit $wallpaper_status
 end
 
-# 2. Run Matugen Theme Generation, guarded against no-op re-runs.
-# A repeat run with the SAME wallpaper (path+mtime) and mode skips the ~2.4s
-# template regeneration entirely. Delete ~/.cache/matugen/last_theme_run to
-# force a full regeneration (or the token is invalidated on any real change).
-set -l last_run_file "$HOME/.cache/matugen/last_theme_run"
-set -l wp_mtime (stat -c %Y "$wallpaper" 2>/dev/null; or echo 0)
-set -l token "$wallpaper|$wp_mtime|$mode"
-if test -f "$last_run_file"
-    and string match -q -- "$token" (string trim (cat "$last_run_file"))
-    echo -e "$IC_ACC$IC_BOLT$IC_RESET Accent unchanged ($wallpaper) — skipping Matugen Theme Gen."
-else
-    matugen image "$wallpaper" --type scheme-smart --mode $mode
-    set -l matugen_status $status
-    if test $matugen_status -ne 0
-        echo -e "$IC_ACC$IC_WARN$IC_RESET Matugen failed (exit $matugen_status) — aborting before applying stale colors."
-        exit $matugen_status
-    end
-    mkdir -p "$HOME/.cache/matugen"
-    echo "$token" > "$last_run_file"
-    # Templates just rewritten — reload apps in parallel
-    run_bg_timed "App Reloads" ~/.config/matugen/post-hook-scripts/reload-apps.sh
+# 2. Run Matugen Theme Generation.
+matugen image "$wallpaper" --type scheme-smart --mode $mode
+set -l matugen_status $status
+if test $matugen_status -ne 0
+    echo -e "$IC_ACC$IC_WARN$IC_RESET Matugen failed (exit $matugen_status) — aborting before applying stale colors."
+    exit $matugen_status
 end
+# Templates just rewritten — reload apps in parallel
+run_bg_timed "App Reloads" ~/.config/matugen/post-hook-scripts/reload-apps.sh
 
 # 3. Trigger all independent background sync/icon hooks concurrently
 run_folder_icons
