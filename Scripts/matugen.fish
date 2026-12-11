@@ -33,14 +33,14 @@ end
 
 function run_apply_wallpaper -a img_path
     set -l filename (path basename "$img_path")
-    cp "$img_path" ~/.config/background.jpg
+    cp "$img_path" ~/.config/background.jpg; or return 1
 
     # URI-encode the path: raw "file://$path" breaks on spaces, quotes and
     # non-ASCII names (e.g. "Mad Max Fury Road.jpg"). Fish's url escape is
     # byte-identical to pathlib.as_uri() and avoids a ~0.11s python startup.
     set -l img_uri "file://"(string escape --style=url -- "$img_path")
-    gsettings set org.gnome.desktop.background picture-uri "$img_uri"
-    gsettings set org.gnome.desktop.background picture-uri-dark "$img_uri"
+    gsettings set org.gnome.desktop.background picture-uri "$img_uri"; or return 1
+    gsettings set org.gnome.desktop.background picture-uri-dark "$img_uri"; or return 1
     
     echo -e "$IC_ACC$IC_IMAGE$IC_RESET Wallpaper set to: $filename"
 end
@@ -128,6 +128,8 @@ function run_gnome_settings
         set -l clean_bg (string replace -a "'" "" "$primary")
         bash ~/Scripts/choose-accent.sh "$clean_bg" &>/dev/null &
     end
+    # Explicit success: string replace above returns 1 on no match.
+    return 0
 end
 
 function run_sync_darkreader
@@ -243,9 +245,14 @@ else
     set -g mode "light"
 end
 
-# 1. Fire off wallpaper update in the background simultaneously with Matugen
-run_apply_wallpaper "$wallpaper" &
-set -l wallpaper_pid $last_pid
+# 1. Apply wallpaper in the foreground so a cp/gsettings failure can abort
+# the pipeline (fish's `wait` does not propagate a background job's status).
+run_apply_wallpaper "$wallpaper"
+set -l wallpaper_status $status
+if test $wallpaper_status -ne 0
+    echo -e "$IC_ACC$IC_WARN$IC_RESET Applying wallpaper failed (exit $wallpaper_status) — aborting."
+    exit $wallpaper_status
+end
 
 # 2. Run Matugen Theme Generation, guarded against no-op re-runs.
 # A repeat run with the SAME wallpaper (path+mtime) and mode skips the ~2.4s
@@ -259,27 +266,40 @@ if test -f "$last_run_file"
     echo -e "$IC_ACC$IC_BOLT$IC_RESET Accent unchanged ($wallpaper) — skipping Matugen Theme Gen."
 else
     matugen image "$wallpaper" --type scheme-smart --mode $mode
+    set -l matugen_status $status
+    if test $matugen_status -ne 0
+        echo -e "$IC_ACC$IC_WARN$IC_RESET Matugen failed (exit $matugen_status) — aborting before applying stale colors."
+        exit $matugen_status
+    end
     mkdir -p "$HOME/.cache/matugen"
     echo "$token" > "$last_run_file"
     # Templates just rewritten — reload apps in parallel
     run_bg_timed "App Reloads" ~/.config/matugen/post-hook-scripts/reload-apps.sh
 end
 
-# Ensure wallpaper application has fully completed before moving forward
-wait $wallpaper_pid
-
 # 3. Trigger all independent background sync/icon hooks concurrently
 run_folder_icons
 run_cursor_icons
 run_sync_zen_boost &
+run_sync_darkreader &
 
 # Run core GNOME settings
 run_gnome_settings
+set -l gnome_status $status
+if test $gnome_status -ne 0
+    echo -e "$IC_ACC$IC_WARN$IC_RESET GNOME settings failed (exit $gnome_status) — aborting."
+    exit $gnome_status
+end
 
 # 4. Final layout hook. The folder-icon recolor runs in parallel and is not
 # waited on; verified over 10 wallpaper changes that the shell reload picks up
 # the final icon colors.
 bash "$HOME/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
+set -l reload_status $status
+if test $reload_status -ne 0
+    echo -e "$IC_ACC$IC_WARN$IC_RESET Shell theme reload failed (exit $reload_status)."
+    exit $reload_status
+end
 
 echo "Applied theme for: $mode"
 

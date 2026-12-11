@@ -44,7 +44,7 @@ Run one script, pick a wallpaper, and the whole system re-themes itself:
 - Applies the palette to GTK3/GTK4/GNOME Shell (via Material-Gnome)
 - Recolors folder icons to match
 - Pushes the palette into GNOME Shell extensions (O-Tiling hint color, lockscreen clock, eye pointer trail)
-- Syncs the palette into Zen Browser
+- Syncs the palette into Dark Reader (browser extension) and Zen Browser
 - Themes terminal/CLI tools, media players, and Qt apps to match
 
 ---
