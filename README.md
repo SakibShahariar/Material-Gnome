@@ -208,7 +208,7 @@ bash ~/Scripts/gnome-layout-switcher.sh
 ## ⚙️ Configuration
 
 - **Wallpaper directory:** set at the top of `Scripts/matugen.fish` (`$wallpaper_dir`)
-- **Matugen scheme:** the `--type` argument to `matugen image` in `Scripts/matugen.fish` — defaults to `scheme-smart`; change it to e.g. `scheme-content`, `scheme-vibrant`, or `scheme-expressive` as you like
+- **Matugen scheme:** unmapped wallpapers use `scheme-smart`. To override per wallpaper, add an entry to `~/.config/matugen/wallpaper_schemes.json` mapping the wallpaper path relative to `$wallpaper_dir` to a scheme (e.g. `scheme-content`, `scheme-vibrant`, `scheme-expressive`); unknown scheme names are ignored with a warning
 - **Premade themes:** browse `matugen/themes/` for a large set of ready-made palettes you can apply without generating from a wallpaper
 
 ---

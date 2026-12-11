@@ -253,8 +253,33 @@ if test $wallpaper_status -ne 0
     exit $wallpaper_status
 end
 
-# 2. Run Matugen Theme Generation.
-matugen image "$wallpaper" --type scheme-smart --mode $mode
+# 2. Run Matugen Theme Generation. Per-wallpaper scheme overrides live in
+# wallpaper_schemes.json (keys are paths relative to $wallpaper_dir, or the
+# absolute path for wallpapers outside it); unmapped wallpapers use
+# scheme-smart. Unknown schemes are ignored with a warning.
+set -l scheme_map "$HOME/.config/matugen/wallpaper_schemes.json"
+set -l scheme_key "$wallpaper"
+set -l dir_prefix "$wallpaper_dir/"
+if test (string sub -s 1 -l (string length "$dir_prefix") -- "$wallpaper") = "$dir_prefix"
+    set scheme_key (string sub -s (math (string length "$dir_prefix") + 1) -- "$wallpaper")
+end
+set -l scheme "scheme-smart"
+if test -f "$scheme_map"
+    set -l mapped (jq -r --arg k "$scheme_key" '.[$k] // empty' "$scheme_map" 2>/dev/null)
+    if test $status -ne 0
+        echo -e "$IC_ACC$IC_WARN$IC_RESET Ignoring unreadable scheme map: $scheme_map"
+    else if test -n "$mapped"
+        switch $mapped
+            case scheme-content scheme-expressive scheme-fidelity scheme-fruit-salad scheme-monochrome scheme-neutral scheme-rainbow scheme-tonal-spot scheme-vibrant scheme-smart
+                set scheme $mapped
+                echo -e "$IC_ACC$IC_IMAGE$IC_RESET Using $scheme for this wallpaper (wallpaper_schemes.json)"
+            case '*'
+                echo -e "$IC_ACC$IC_WARN$IC_RESET Unknown scheme '$mapped' for $scheme_key in wallpaper_schemes.json — using $scheme"
+        end
+    end
+end
+
+matugen image "$wallpaper" --type $scheme --mode $mode
 set -l matugen_status $status
 if test $matugen_status -ne 0
     echo -e "$IC_ACC$IC_WARN$IC_RESET Matugen failed (exit $matugen_status) — aborting before applying stale colors."
